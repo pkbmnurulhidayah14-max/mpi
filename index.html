@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akademi Penjaga Indera - IPA Paket A</title>
+  <style>
+    /* ==========================================================================
+       VARIABEL WARNA, TIPOGRAFI & RESET DASAR
+       Didesain kontras tinggi, ramah layar HP maupun Papan Interaktif Digital (PID)
+       ========================================================================== */
+    :root {
+      --bg-page: #f0f7ff;
+      --bg-card: #ffffff;
+      --bg-subtle: #e6f0fa;
+      --primary: #0f52ba;
+      --primary-dark: #09367d;
+      --primary-light: #dbeafe;
+      --secondary: #0d9488;
+      --secondary-dark: #0f766e;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGASI ATAS
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pill {
+      background: #ffffff;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    .icon-btn {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       KONTAINER UTAMA & KARTU
+       ========================================================================== */
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 32px;
+      }
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       TOMBOL STANDAR BESAR (MINIMAL TINGGI 48PX UNTUK SENTUHAN / PID)
+       ========================================================================== */
+    .btn {
+      min-height: 52px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--secondary-dark);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--primary-light);
+    }
+
+    .btn-danger-outline {
+      background-color: #ffffff;
+      color: var(--danger);
+      border: 2px solid var(--danger);
+      box-shadow: none;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--danger-bg);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /* ==========================================================================
+       ILUSTRASI 5 PANCAINDRA INLINE SVG
+       ========================================================================== */
+    .senses-showcase {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 600px) {
+      .senses-showcase {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .sense-chip {
+      background: var(--bg-subtle);
+      border: 2px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .sense-chip svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .sense-chip span {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+    }
+
+    /* ==========================================================================
+       FORM INPUT IDENTITAS OPSIONAL
+       ========================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 20px 0;
+      background: var(--bg-subtle);
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid #bfdbfe;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 82, 186, 0.2);
+    }
+
+    /* ==========================================================================
+       TUJUAN & PETUNJUK
+       ========================================================================== */
+    .goal-box {
+      background: #ecfdf5;
+      border-left: 6px solid var(--secondary);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-page);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .guide-num {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       HUB MENU MISI & PROGRES
+       ========================================================================== */
+    .progress-panel {
+      background: var(--bg-subtle);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 16px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .mission-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mission-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .mission-card.completed {
+      border-color: var(--success);
+      background: #f6fef9;
+    }
+
+    .mission-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .mission-card.completed .mission-tag {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .mission-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       AREA SOAL & INTERAKSI MISI
+       ========================================================================== */
+    .practice-banner {
+      background: var(--accent-light);
+      border: 2px solid var(--accent);
+      color: #78350f;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-counter {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .q-visual-box {
+      background: var(--bg-page);
+      border: 2px solid #dbeafe;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .q-visual-box svg {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+    }
+
+    .q-prompt {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    /* Misi 1: Pilihan Ganda */
+    .options-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 18px;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-page);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #052e16;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #450a0a;
+    }
+
+    .option-letter {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--primary-dark);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Misi 2: Menjodohkan Klik-Pasang */
+    .matching-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .matching-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .match-item {
+      min-height: 60px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .match-item:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-page);
+    }
+
+    .match-item.active-select {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
+    }
+
+    .match-item.paired {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .match-item.pair-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .match-item.pair-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .pair-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Misi 3: Mengurutkan Langkah */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .order-row.order-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .order-row.order-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .order-num {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .order-text {
+      flex: 1;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .order-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .move-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .move-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      border-color: var(--border);
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       UMPAN BALIK JAWABAN (FEEDBACK PANEL)
+       ========================================================================== */
+    .feedback-panel {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      display: none;
+    }
+
+    .feedback-panel.show {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #052e16;
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #450a0a;
+    }
+
+    .feedback-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       HALAMAN HASIL AKHIR & PIAGAM PENGHARGAAN
+       ========================================================================== */
+    .score-hero {
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary-light) 0%, #e0f2fe 100%);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius-lg);
+      padding: 24px 16px;
+      margin-bottom: 24px;
+    }
+
+    .big-score {
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .predicate-badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+    }
+
+    .summary-table th, .summary-table td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+    }
+
+    .summary-table th {
+      background: var(--bg-subtle);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* Desain Piagam Visual */
+    .certificate-wrapper {
+      border: 8px double var(--primary);
+      border-radius: 16px;
+      padding: 28px 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      text-align: center;
+      position: relative;
+      margin-top: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cert-header {
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .cert-title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 900;
+      color: var(--accent);
+      margin: 8px 0 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .cert-name {
+      font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--text-main);
+      border-bottom: 2px solid var(--primary);
+      display: inline-block;
+      padding: 2px 24px 6px;
+      margin: 8px 0;
+    }
+
+    .cert-pkbm {
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      margin-top: 28px;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       MODAL DIALOG KONFIRMASI & TOAST NOTIFIKASI (PENGGANTI ALERT/CONFIRM)
+       ========================================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-box.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 150;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Kanvas Konfeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    /* ==========================================================================
+       ATURAN CETAK / SIMPAN PDF KHUSUS PIAGAM
+       ========================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .app-header, .no-print, .btn-row, .score-hero, .summary-table, .print-hide-intro {
+        display: none !important;
+      }
+      .main-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .certificate-wrapper {
+        margin-top: 0 !important;
+        page-break-inside: avoid;
+        border: 8px double #0f52ba !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kanvas untuk efek selebrasi konfeti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header Aplikasi -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <span class="brand-badge">Paket A • IPA</span>
+        <div class="brand-title">Akademi Penjaga Indera</div>
+      </div>
+      <div class="header-controls">
+        <div class="score-pill" aria-label="Skor saat ini">
+          <span>Skor:</span>
+          <span id="header-score">0</span><span>/100</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-mute" aria-label="Suara Efek">
+          <span id="mute-icon">🔊</span>
+          <span id="mute-label">Suara</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ======================================================================
+         HALAMAN 1: PEMBUKA (WELCOME SCREEN)
+         ====================================================================== -->
+    <section id="screen-welcome" class="screen active" aria-labelledby="welcome-heading">
+      <div class="card">
+        <span class="mission-tag">Misi Eksplorasi Sains Tubuh Manusia</span>
+        <h1 id="welcome-heading">Selamat Datang di Akademi Penjaga Indera!</h1>
+        <p>
+          Tubuh manusia memiliki lima alat pengenal lingkungan yang luar biasa. Di akademi ini, Anda akan bertugas menyelidiki <strong>bagaimana bentuk unik setiap pancaindra bekerja sama mendukung fungsinya</strong>.
+        </p>
+
+        <!-- Ilustrasi SVG Inline 5 Pancaindra -->
+        <div class="senses-showcase" aria-label="Ilustrasi Lima Pancaindra">
+          <!-- 1. Mata -->
+          <div class="sense-chip">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 32C13 18 22 13 32 13C42 13 51 18 58 32C51 46 42 51 32 51C22 51 13 46 6 32Z" fill="#EFF6FF" stroke="#0F52BA" stroke-width="3.5"/>
+              <circle cx="32" cy="32" r="11" fill="#0D9488"/>
+              <circle cx="32" cy="32" r="5" fill="#0F172A"/>
+              <circle cx="35" cy="28" r="2.2" fill="#FFFFFF"/>
+            </svg>
+            <span>Indera Penglihat</span>
+          </div>
+          <!-- 2. Telinga -->
+          <div class="sense-chip">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M22 16C22 10 38 8 44 18C50 28 45 43 38 50C33 55 25 54 24 47C23 42 29 40 31 35C33 30 28 24 23 26" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+              <path d="M31 20C36 20 39 26 36 33" stroke="#0F52BA" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>Indera Pendengar</span>
+          </div>
+          <!-- 3. Hidung -->
+          <div class="sense-chip">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 12L26 36C22 38 19 43 22 47C25 50 30 47 32 47C34 47 39 50 42 47C45 43 42 38 38 36L35 24" stroke="#0F52BA" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26" cy="43" r="2.2" fill="#0D9488"/>
+              <circle cx="38" cy="43" r="2.2" fill="#0D9488"/>
+            </svg>
+            <span>Indera Pembau</span>
+          </div>
+          <!-- 4. Lidah -->
+          <div class="sense-chip">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M14 22C24 26 40 26 50 22" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M20 24V38C20 46 25 52 32 52C39 52 44 46 44 38V24" fill="#FEE2E2" stroke="#B91C1C" stroke-width="3.5"/>
+              <line x1="32" y1="26" x2="32" y2="44" stroke="#B91C1C" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>Indera Pengecap</span>
+          </div>
+          <!-- 5. Kulit -->
+          <div class="sense-chip">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 38C18 34 26 34 32 34C38 34 46 34 54 38V50H10V38Z" fill="#FEF3C7" stroke="#D97706" stroke-width="3.5"/>
+              <path d="M22 34V22M32 34V18M42 34V22" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="14" r="3" fill="#0F52BA"/>
+            </svg>
+            <span>Indera Peraba</span>
+          </div>
+        </div>
+
+        <!-- Identitas Opsional Warga Belajar -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-name">Nama Panggilan (Opsional)</label>
+            <input type="text" id="input-name" class="form-control" placeholder="Contoh: Budi / Siti" maxlength="40">
+          </div>
+          <div class="form-group">
+            <label for="input-pkbm">Asal PKBM / Sanggar (Opsional)</label>
+            <input type="text" id="input-pkbm" class="form-control" placeholder="Contoh: PKBM Harapan Bangsa" maxlength="50">
+          </div>
+        </div>
+
+        <button type="button" id="btn-to-guide" class="btn btn-primary btn-block">
+          Mulai Petualangan Belajar →
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 2: TUJUAN PEMBELAJARAN & PETUNJUK BERMAIN
+         ====================================================================== -->
+    <section id="screen-guide" class="screen" aria-labelledby="guide-heading">
+      <div class="card">
+        <span class="mission-tag">Panduan Akademi</span>
+        <h2 id="guide-heading">Tujuan &amp; Petunjuk Misi</h2>
+
+        <div class="goal-box">
+          <h3>🎯 Tujuan Pembelajaran</h3>
+          <p style="margin-bottom: 0;">
+            Melalui simulasi dan pemecahan kasus pada aplikasi ini, peserta didik mampu <strong>menganalisis hubungan antara bentuk serta fungsi pancaindra</strong> manusia dalam kehidupan sehari-hari.
+          </p>
+        </div>
+
+        <h3>📋 Aturan Main &amp; Penilaian</h3>
+        <ul class="guide-list">
+          <li class="guide-item">
+            <div class="guide-num">1</div>
+            <div>
+              <strong>Selesaikan 3 Misi Berbeda (Total 8 Soal):</strong> Terdiri dari Misi Pilihan Ganda Analitis (3 soal), Misi Cocokkan Bagian &amp; Cara Kerja (3 soal), serta Misi Urutkan Proses Indera (2 soal).
+            </div>
+          </li>
+          <li class="guide-item">
+            <div class="guide-num">2</div>
+            <div>
+              <strong>Skor Maksimal 100 Poin:</strong> Setiap jawaban benar bernilai 12,5 poin (total dibulatkan menjadi 100 jika seluruh soal terjawab benar). Anda akan langsung mendapat penjelasan ilmiah setelah menjawab.
+            </div>
+          </li>
+          <li class="guide-item">
+            <div class="guide-num">3</div>
+            <div>
+              <strong>Mode Latihan Ulang:</strong> Misi yang sudah selesai dapat diulang kapan saja untuk memperdalam pemahaman, namun <strong>skor resmi sesi tidak akan bertambah atau berubah</strong> saat latihan ulang.
+            </div>
+          </li>
+          <li class="guide-item">
+            <div class="guide-num">4</div>
+            <div>
+              <strong>Piagam &amp; Laporan Belajar:</strong> Halaman Hasil Akhir dan Piagam Penghargaan akan terbuka setelah ketiga misi selesai dikerjakan.
+            </div>
+          </li>
+        </ul>
+
+        <div class="btn-row">
+          <button type="button" id="btn-back-welcome" class="btn btn-outline">
+            ← Kembali
+          </button>
+          <button type="button" id="btn-to-hub" class="btn btn-primary" style="flex: 1;">
+            Masuk ke Daftar Misi →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 3: MENU MISI (MISSION HUB)
+         ====================================================================== -->
+    <section id="screen-hub" class="screen" aria-labelledby="hub-heading">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <span class="mission-tag" id="hub-greeting">Halo, Penjaga Indera!</span>
+            <h2 id="hub-heading" style="margin-bottom: 4px;">Peta Misi Pancaindra</h2>
+            <p class="text-muted" style="margin-bottom: 0;">Pilih misi di bawah ini. Selesaikan ketiganya untuk membuka Hasil Akhir.</p>
+          </div>
+          <button type="button" id="btn-hub-guide" class="btn btn-outline" style="min-height: 48px; padding: 8px 16px;">
+            ℹ️ Petunjuk
+          </button>
+        </div>
+
+        <!-- Panel Progres -->
+        <div class="progress-panel">
+          <div class="progress-top">
+            <span>Progres Kelulusan Misi: <strong id="hub-progress-text">0 dari 3 Misi Selesai</strong></span>
+            <span>Skor Resmi: <strong id="hub-score-text">0 / 100</strong></span>
+          </div>
+          <div class="progress-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hub-progress-bar-wrap">
+            <div class="progress-bar-fill" id="hub-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Daftar 3 Misi -->
+        <div class="mission-grid" id="mission-cards-container">
+          <!-- Dirender dinamis lewat JS -->
+        </div>
+
+        <!-- Navigasi Bawah Hub -->
+        <div class="btn-row" style="justify-content: space-between; align-items: center; border-top: 2px solid var(--bg-subtle); padding-top: 20px;">
+          <button type="button" id="btn-reset-from-hub" class="btn btn-danger-outline">
+            ↺ Reset Sesi
+          </button>
+          <button type="button" id="btn-to-result" class="btn btn-secondary" disabled>
+            🔒 Selesaikan Semua Misi untuk Hasil Akhir
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 4: AREA BERMAIN MISI (MISSION PLAYER)
+         ====================================================================== -->
+    <section id="screen-mission" class="screen" aria-labelledby="mission-title-heading">
+      <div class="card">
+        <!-- Banner Mode Latihan Ulang -->
+        <div id="practice-mode-banner" class="practice-banner" style="display: none;">
+          <span>🔄</span>
+          <div>
+            <strong>Mode Latihan Ulang:</strong> Anda sedang mengulang misi ini. Jawaban benar tidak menambah atau mengubah skor resmi sesi.
+          </div>
+        </div>
+
+        <div class="question-header">
+          <div>
+            <span class="mission-tag" id="mission-badge-name">Misi 1</span>
+            <h2 id="mission-title-heading" style="margin-bottom: 0;">Judul Misi</h2>
+          </div>
+          <div class="q-counter" id="question-progress-label">Soal 1 dari 3</div>
+        </div>
+
+        <!-- Area Konten Soal Dinamis -->
+        <div id="question-render-area"></div>
+
+        <!-- Panel Umpan Balik Instan -->
+        <div id="feedback-box" class="feedback-panel" role="alert">
+          <div class="feedback-title" id="feedback-title"></div>
+          <p id="feedback-explanation" style="margin-bottom: 0;"></p>
+        </div>
+
+        <!-- Tombol Kontrol Soal -->
+        <div class="btn-row" style="justify-content: space-between;">
+          <button type="button" id="btn-quit-mission" class="btn btn-outline">
+            ← Menu Misi
+          </button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="btn-submit-answer" class="btn btn-primary">
+              Periksa Jawaban
+            </button>
+            <button type="button" id="btn-next-question" class="btn btn-secondary" style="display: none;">
+              Lanjut →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 5: HASIL AKHIR & PIAGAM PENGHARGAAN
+         ====================================================================== -->
+    <section id="screen-result" class="screen" aria-labelledby="result-heading">
+      <div class="card">
+        <div class="print-hide-intro">
+          <span class="mission-tag">Evaluasi Akhir Selesai</span>
+          <h2 id="result-heading">Laporan Hasil Belajar Pancaindra</h2>
+        </div>
+
+        <!-- Ringkasan Skor -->
+        <div class="score-hero">
+          <div style="font-weight: 700; color: var(--primary-dark);">Skor Akhir Capaian Analisis</div>
+          <div class="big-score"><span id="final-score-val">0</span><span style="font-size: 1.5rem;">/100</span></div>
+          <div class="predicate-badge" id="final-predicate">Penjaga Indera Pemula</div>
+        </div>
+
+        <!-- Tabel Rincian Per Misi -->
+        <table class="summary-table" aria-label="Rincian Skor per Misi">
+          <thead>
+            <tr>
+              <th>Misi Pembelajaran</th>
+              <th>Jumlah Benar</th>
+              <th>Poin Diperoleh</th>
+            </tr>
+          </thead>
+          <tbody id="result-breakdown-body">
+            <!-- Diisi dinamis -->
+          </tbody>
+        </table>
+
+        <!-- Piagam Penghargaan Siap Cetak / PDF -->
+        <div class="certificate-wrapper" id="certificate-area">
+          <div class="cert-header">Program Pendidikan Kesetaraan Paket A • Mata Pelajaran IPA</div>
+          <div class="cert-title">PIAGAM PENGHARGAAN</div>
+          <p style="margin-bottom: 4px;">Diberikan kepada Warga Belajar:</p>
+          <div class="cert-name" id="cert-student-name">Warga Belajar Paket A</div>
+          <div class="cert-pkbm" id="cert-student-pkbm">Satuan Pendidikan Nonformal / PKBM</div>
+          <p style="max-width: 620px; margin: 0 auto 14px;">
+            Telah berhasil menyelesaikan seluruh rangkaian tantangan interaktif pada materi <strong>Bentuk dan Fungsi Pancaindra</strong> dengan predikat <strong id="cert-predicate-inline">Sangat Baik</strong> dan perolehan skor <strong id="cert-score-inline">100/100</strong>.
+          </p>
+          <div class="cert-footer">
+            <div>
+              <div style="font-weight: 700;" id="cert-date">Tanggal Selesai</div>
+              <div class="text-muted" style="font-size: 0.82rem;">Akademi Penjaga Indera</div>
+            </div>
+            <div>
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="28" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+                <path d="M22 32L29 39L43 25" stroke="#15803D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div style="font-weight: 800; color: var(--primary-dark); font-size: 0.82rem;">LULUS KOMPETENSI</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Hasil Akhir -->
+        <div class="btn-row no-print">
+          <button type="button" id="btn-print-cert" class="btn btn-primary">
+            🖨️ Cetak / Simpan PDF Piagam
+          </button>
+          <button type="button" id="btn-copy-report" class="btn btn-secondary">
+            📋 Salin Laporan Belajar
+          </button>
+          <button type="button" id="btn-result-to-hub" class="btn btn-outline">
+            ← Kembali ke Menu Misi
+          </button>
+          <button type="button" id="btn-reset-from-result" class="btn btn-danger-outline">
+            ↺ Reset Sesi Baru
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Konfirmasi Reset Sesi -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
+    <div class="modal-card">
+      <h3 id="modal-reset-title">Reset Sesi Belajar?</h3>
+      <p>
+        Tindakan ini akan menghapus seluruh skor, progres misi, dan nama peserta pada sesi ini agar bisa dimulai dari awal. Lanjutkan?
+      </p>
+      <div class="btn-row" style="justify-content: flex-end;">
+        <button type="button" id="btn-cancel-reset" class="btn btn-outline">Batal</button>
+        <button type="button" id="btn-confirm-reset" class="btn btn-danger-outline" style="background: var(--danger); color: #fff;">Ya, Reset Sesi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-notification" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. BANK DATA MISI & SOAL (TOTAL 8 SOAL ANALITIS PANCAINDRA)
+         ======================================================================== */
+      const SVG_ICONS = {
+        mata: `<svg viewBox="0 0 64 64" fill="none"><path d="M6 32C13 18 22 13 32 13C42 13 51 18 58 32C51 46 42 51 32 51C22 51 13 46 6 32Z" fill="#EFF6FF" stroke="#0F52BA" stroke-width="3.5"/><circle cx="32" cy="32" r="11" fill="#0D9488"/><circle cx="32" cy="32" r="5" fill="#0F172A"/><circle cx="35" cy="28" r="2.2" fill="#FFFFFF"/></svg>`,
+        telinga: `<svg viewBox="0 0 64 64" fill="none"><path d="M22 16C22 10 38 8 44 18C50 28 45 43 38 50C33 55 25 54 24 47C23 42 29 40 31 35C33 30 28 24 23 26" stroke="#D97706" stroke-width="4" stroke-linecap="round"/><path d="M31 20C36 20 39 26 36 33" stroke="#0F52BA" stroke-width="3" stroke-linecap="round"/></svg>`,
+        lidah: `<svg viewBox="0 0 64 64" fill="none"><path d="M14 22C24 26 40 26 50 22" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/><path d="M20 24V38C20 46 25 52 32 52C39 52 44 46 44 38V24" fill="#FEE2E2" stroke="#B91C1C" stroke-width="3.5"/><line x1="32" y1="26" x2="32" y2="44" stroke="#B91C1C" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        hidung: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 12L26 36C22 38 19 43 22 47C25 50 30 47 32 47C34 47 39 50 42 47C45 43 42 38 38 36L35 24" stroke="#0F52BA" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="43" r="2.2" fill="#0D9488"/><circle cx="38" cy="43" r="2.2" fill="#0D9488"/></svg>`,
+        kulit: `<svg viewBox="0 0 64 64" fill="none"><path d="M10 38C18 34 26 34 32 34C38 34 46 34 54 38V50H10V38Z" fill="#FEF3C7" stroke="#D97706" stroke-width="3.5"/><path d="M22 34V22M32 34V18M42 34V22" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="14" r="3" fill="#0F52BA"/></svg>`
+      };
+
+      const MISSIONS = [
+        {
+          id: 0,
+          code: "Misi 1",
+          title: "Laboratorium Bentuk & Fungsi",
+          typeLabel: "Pilihan Ganda Analitis",
+          description: "Analisis mengapa bentuk fisik bagian mata, telinga, dan lidah dirancang khusus sesuai tugasnya.",
+          questions: [
+            {
+              type: "mcq",
+              icon: SVG_ICONS.mata,
+              context: "Pengamatan Struktur Mata",
+              prompt: "Lensa mata memiliki bentuk cembung (melengkung ke luar) dan bersifat elastis (dapat menebal atau menipis). Apa hubungan bentuk lensa mata tersebut dengan fungsinya?",
+              options: [
+                "Membelokkan dan memfokuskan sinar cahaya agar jatuh tepat di retina saat melihat benda dekat maupun jauh",
+                "Menghalangi seluruh cahaya terang agar tidak masuk ke bagian dalam bola mata",
+                "Mengubah warna benda yang dilihat menjadi sinyal bunyi menuju otak",
+                "Menghasilkan air mata untuk membasahi permukaan luar kelopak mata"
+              ],
+              correctIndex: 0,
+              explanation: "Bentuk cembung dan kelenturan lensa mata (daya akomodasi) memungkinkan cahaya dibiaskan dan difokuskan tepat pada retina, sehingga bayangan benda dekat maupun jauh terlihat tajam."
+            },
+            {
+              type: "mcq",
+              icon: SVG_ICONS.telinga,
+              context: "Pengamatan Struktur Telinga Luar",
+              prompt: "Daun telinga manusia berbentuk lebar, berlekuk-lekuk, dan tersusun dari tulang rawan yang lentur. Mengapa bentuk daun telinga seperti itu sangat membantu fungsi pendengaran?",
+              options: [
+                "Untuk menyimpan cadangan udara saat manusia berada di tempat tinggi",
+                "Untuk menangkap, mengumpulkan, dan memusatkan gelombang bunyi dari lingkungan ke liang telinga",
+                "Untuk menghasilkan getaran suara sendiri tanpa memerlukan sumber bunyi dari luar",
+                "Untuk menyaring debu halus agar tidak masuk ke saluran pernapasan"
+              ],
+              correctIndex: 1,
+              explanation: "Bentuk daun telinga yang lebar dan berlekuk bekerja seperti corong alami untuk menangkap gelombang bunyi dari berbagai arah dan memusatkannya masuk ke liang telinga."
+            },
+            {
+              type: "mcq",
+              icon: SVG_ICONS.lidah,
+              context: "Pengamatan Permukaan Lidah",
+              prompt: "Jika diamati dengan cermat, permukaan atas lidah tampak kasar karena dipenuhi tonjolan kecil (papila). Apa hubungan struktur permukaan yang kasar tersebut dengan fungsi lidah?",
+              options: [
+                "Membuat lidah tidak bisa merasakan suhu makanan yang panas atau dingin",
+                "Memperluas bidang sentuh dan menampung kuncup pengecap agar zat rasa dalam makanan mudah dideteksi",
+                "Mengeraskan makanan yang masuk sehingga gigi tidak perlu mengunyah",
+                "Mencegah air liur membasahi rongga mulut saat berbicara"
+              ],
+              correctIndex: 1,
+              explanation: "Tonjolan papila membuat permukaan lidah bertekstur kasar untuk membantu mengaduk makanan sekaligus menjadi tempat kuncup pengecap (reseptor rasa manis, asin, asam, pahit, gurih) menangkap rangsangan kimia."
+            }
+          ]
+        },
+        {
+          id: 1,
+          code: "Misi 2",
+          title: "Cocokkan Bagian & Cara Kerja",
+          typeLabel: "Menjodohkan Pasangan",
+          description: "Pasangkan 3 bagian khusus pancaindra di kolom kiri dengan fungsi mekanis/biologisnya di kolom kanan.",
+          questions: [
+            {
+              type: "match",
+              icon: SVG_ICONS.hidung,
+              context: "Analisis Struktur Rongga Hidung",
+              prompt: "Pasangkan setiap bagian pada indera pembau (hidung) dengan cara kerjanya yang tepat:",
+              pairs: [
+                {
+                  left: "Rambut halus di lubang hidung",
+                  right: "Menyaring debu dan kotoran kasar yang terbawa udara"
+                },
+                {
+                  left: "Selaput lendir rongga hidung",
+                  right: "Melembapkan udara dan melarutkan zat bau agar terdeteksi"
+                },
+                {
+                  left: "Serabut saraf pembau (olfaktori)",
+                  right: "Meneruskan rangsangan bau dari rongga hidung ke otak"
+                }
+              ],
+              explanation: "Rambut hidung menyaring partikel besar, selaput lendir menjaga kelembapan serta melarutkan molekul bau, lalu ujung saraf pembau di bagian atas rongga hidung mengirim sinyal bau ke otak."
+            },
+            {
+              type: "match",
+              icon: SVG_ICONS.kulit,
+              context: "Analisis Lapisan Kulit Manusia",
+              prompt: "Pasangkan struktur pada indera peraba (kulit) dengan fungsi perlindungannya:",
+              pairs: [
+                {
+                  left: "Lapisan epidermis (kulit ari)",
+                  right: "Melindungi jaringan di bawahnya dari gesekan dan kuman"
+                },
+                {
+                  left: "Ujung-ujung saraf di lapisan dermis",
+                  right: "Mendeteksi sentuhan, tekanan, suhu panas/dingin, dan nyeri"
+                },
+                {
+                  left: "Kelenjar keringat & pori-pori",
+                  right: "Mengeluarkan keringat untuk membantu mengatur suhu tubuh"
+                }
+              ],
+              explanation: "Epidermis yang berlapis rapat menjadi perisai terluar tubuh, dermis menyimpan beragam reseptor saraf peraba yang peka, sedangkan kelenjar keringat menjaga suhu tubuh tetap stabil."
+            },
+            {
+              type: "match",
+              icon: SVG_ICONS.telinga,
+              context: "Analisis Bagian Dalam Telinga",
+              prompt: "Pasangkan bagian telinga tengah dan dalam berikut dengan peran fisiknya:",
+              pairs: [
+                {
+                  left: "Gendang telinga (selaput tipis)",
+                  right: "Bergetar saat menerima gelombang bunyi dari liang telinga"
+                },
+                {
+                  left: "Tiga tulang pendengaran",
+                  right: "Memperkuat dan meneruskan getaran ke telinga bagian dalam"
+                },
+                {
+                  left: "Rumah siput (koklea)",
+                  right: "Mengubah getaran cairan menjadi impuls saraf pendengaran"
+                }
+              ],
+              explanation: "Gendang telinga yang tipis mudah bergetar terkena gelombang bunyi, tulang pendengaran memperkuat getaran tersebut, dan sel-sel rambut di dalam rumah siput mengubahnya menjadi sinyal saraf ke otak."
+            }
+          ]
+        },
+        {
+          id: 2,
+          code: "Misi 3",
+          title: "Urutkan Alur Kerja Indera",
+          typeLabel: "Mengurutkan Tahapan",
+          description: "Susun tahapan perjalanan rangsangan cahaya dan bunyi dari organ luar hingga diterjemahkan oleh otak.",
+          questions: [
+            {
+              type: "order",
+              icon: SVG_ICONS.mata,
+              context: "Alur Proses Melihat Benda",
+              prompt: "Urutkan perjalanan cahaya dari luar hingga kita dapat mengenali bentuk benda (dari langkah 1 di atas ke langkah 5 di bawah):",
+              correctOrder: [
+                "Cahaya pantulan benda masuk menembus kornea yang bening",
+                "Cahaya melewati pupil yang mengatur banyak sedikitnya cahaya",
+                "Lensa mata memfokuskan cahaya agar membentuk bayangan tajam",
+                "Bayangan jatuh tepat pada lapisan retina yang peka cahaya",
+                "Saraf optik mengirimkan sinyal penglihatan ke otak untuk diterjemahkan"
+              ],
+              initialOrder: [
+                "Lensa mata memfokuskan cahaya agar membentuk bayangan tajam",
+                "Cahaya pantulan benda masuk menembus kornea yang bening",
+                "Saraf optik mengirimkan sinyal penglihatan ke otak untuk diterjemahkan",
+                "Cahaya melewati pupil yang mengatur banyak sedikitnya cahaya",
+                "Bayangan jatuh tepat pada lapisan retina yang peka cahaya"
+              ],
+              explanation: "Urutan kerja mata yang tepat adalah: Kornea (meneruskan cahaya) → Pupil (mengatur intensitas cahaya) → Lensa (memfokuskan bayangan) → Retina (menangkap bayangan) → Saraf optik ke otak."
+            },
+            {
+              type: "order",
+              icon: SVG_ICONS.telinga,
+              context: "Alur Proses Mendengar Bunyi",
+              prompt: "Urutkan perjalanan gelombang bunyi hingga terdengar sebagai suara yang bermakna (dari langkah 1 di atas ke langkah 5 di bawah):",
+              correctOrder: [
+                "Daun telinga menangkap gelombang bunyi dan mengarahkannya ke liang telinga",
+                "Gelombang bunyi menggetarkan selaput tipis gendang telinga",
+                "Getaran diperkuat oleh tiga tulang pendengaran (martil, landasan, sanggurdi)",
+                "Getaran masuk ke rumah siput (koklea) dan merangsang sel-sel saraf",
+                "Saraf pendengaran menghantarkan sinyal bunyi ke otak"
+              ],
+              initialOrder: [
+                "Getaran diperkuat oleh tiga tulang pendengaran (martil, landasan, sanggurdi)",
+                "Daun telinga menangkap gelombang bunyi dan mengarahkannya ke liang telinga",
+                "Saraf pendengaran menghantarkan sinyal bunyi ke otak",
+                "Gelombang bunyi menggetarkan selaput tipis gendang telinga",
+                "Getaran masuk ke rumah siput (koklea) dan merangsang sel-sel saraf"
+              ],
+              explanation: "Gelombang bunyi ditangkap daun telinga → masuk liang telinga → menggetarkan gendang telinga → diteruskan tulang pendengaran → diubah menjadi sinyal saraf di rumah siput → dikirim ke otak."
+            }
+          ]
+        }
+      ];
+
+      /* ========================================================================
+         2. STATE SESI GAME (DISIMPAN DI LOCALSTORAGE UNTUK KETAHANAN SESI)
+         ======================================================================== */
+      const STORAGE_KEY = "akademi_penjaga_indera_v1";
+
+      const defaultState = () => ({
+        studentName: "",
+        pkbmName: "",
+        muted: false,
+        // Status penyelesaian resmi tiap misi: { completed: bool, correctCount: number }
+        missions: [
+          { completed: false, correctCount: 0 },
+          { completed: false, correctCount: 0 },
+          { completed: false, correctCount: 0 }
+        ]
+      });
+
+      let state = loadState();
+
+      // State sementara saat memainkan satu misi
+      let activeSession = {
+        missionId: 0,
+        questionIndex: 0,
+        isPractice: false,
+        tempCorrectCount: 0,
+        answeredCurrent: false,
+        // State khusus soal aktif
+        selectedMcq: null,
+        matchSelectedLeft: null,
+        matchPairsMap: {}, // { leftIndex: rightIndex }
+        currentOrderList: []
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.missions) || parsed.missions.length !== 3) {
+            return defaultState();
+          }
+          return parsed;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Abaikan jika penyimpanan lokal dibatasi mode privat
+        }
+      }
+
+      /* ========================================================================
+         3. PERHITUNGAN SKOR (MAKSIMAL 100, TIDAK BERUBAH SAAT LATIHAN ULANG)
+         ======================================================================== */
+      function calculateTotalScore() {
+        const totalQuestions = 8; // 3 + 3 + 2
+        const totalCorrect = state.missions.reduce((sum, m) => sum + (m.completed ? m.correctCount : 0), 0);
+        // 8 benar = 100, tiap soal = 12.5 dibulatkan rapi
+        return Math.round((totalCorrect / totalQuestions) * 100);
+      }
+
+      function getPredicate(score) {
+        if (score >= 88) return "Mahir (Penjaga Indera Utama)";
+        if (score >= 75) return "Cakap (Analis Indera Handal)";
+        if (score >= 60) return "Berkembang (Penjelajah Indera)";
+        return "Perlu Pendampingan (Pemula Indera)";
+      }
+
+      function allMissionsCompleted() {
+        return state.missions.every((m) => m.completed === true);
+      }
+
+      /* ========================================================================
+         4. AUDIO SINTETIS WEB AUDIO API (TANPA FILE EKSTERNAL)
+         ======================================================================== */
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      }
+
+      function playTone(freq, duration, type = "sine", delay = 0, gainVal = 0.14) {
+        if (state.muted) return;
+        try {
+          ensureAudioContext();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime + delay;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {
+          // Abaikan jika browser memblokir audio
+        }
+      }
+
+      const SFX = {
+        click() {
+          playTone(520, 0.07, "triangle", 0, 0.09);
+        },
+        correct() {
+          playTone(523.25, 0.14, "sine", 0, 0.15);
+          playTone(659.25, 0.22, "sine", 0.1, 0.15);
+        },
+        wrong() {
+          playTone(240, 0.18, "sawtooth", 0, 0.1);
+          playTone(195, 0.24, "sawtooth", 0.12, 0.1);
+        },
+        fanfare() {
+          playTone(523.25, 0.14, "triangle", 0, 0.15);
+          playTone(659.25, 0.14, "triangle", 0.12, 0.15);
+          playTone(783.99, 0.16, "triangle", 0.24, 0.15);
+          playTone(1046.5, 0.36, "triangle", 0.36, 0.18);
+        }
+      };
+
+      /* ========================================================================
+         5. NAVIGASI ANTAR LAYAR & UI GLOBAL
+         ======================================================================== */
+      const screens = {
+        welcome: document.getElementById("screen-welcome"),
+        guide: document.getElementById("screen-guide"),
+        hub: document.getElementById("screen-hub"),
+        mission: document.getElementById("screen-mission"),
+        result: document.getElementById("screen-result")
+      };
+
+      function showScreen(name) {
+        Object.keys(screens).forEach((key) => {
+          screens[key].classList.toggle("active", key === name);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        updateGlobalHeader();
+      }
+
+      function updateGlobalHeader() {
+        const score = calculateTotalScore();
+        document.getElementById("header-score").textContent = score;
+        const muteIcon = document.getElementById("mute-icon");
+        const muteLabel = document.getElementById("mute-label");
+        muteIcon.textContent = state.muted ? "🔇" : "🔊";
+        muteLabel.textContent = state.muted ? "Bisu" : "Suara";
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast-notification");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+
+      /* ========================================================================
+         6. RENDER MENU MISI (HUB)
+         ======================================================================== */
+      function renderHub() {
+        const displayName = state.studentName.trim() || "Penjaga Indera";
+        document.getElementById("hub-greeting").textContent = `Halo, ${displayName}!`;
+
+        const completedCount = state.missions.filter((m) => m.completed).length;
+        const score = calculateTotalScore();
+        const pct = Math.round((completedCount / MISSIONS.length) * 100);
+
+        document.getElementById("hub-progress-text").textContent = `${completedCount} dari 3 Misi Selesai`;
+        document.getElementById("hub-score-text").textContent = `${score} / 100`;
+        document.getElementById("hub-progress-fill").style.width = `${pct}%`;
+        document.getElementById("hub-progress-bar-wrap").setAttribute("aria-valuenow", pct);
+
+        const container = document.getElementById("mission-cards-container");
+        container.innerHTML = "";
+
+        MISSIONS.forEach((mission, idx) => {
+          const mState = state.missions[idx];
+          const card = document.createElement("div");
+          card.className = `mission-card ${mState.completed ? "completed" : ""}`;
+
+          const statusBadge = mState.completed
+            ? `✓ Selesai (${mState.correctCount}/${mission.questions.length} Benar)`
+            : `${mission.code} • ${mission.questions.length} Soal`;
+
+          const btnText = mState.completed
+            ? "🔄 Latihan Ulang Misi"
+            : "▶ Mulai Misi";
+
+          const btnClass = mState.completed ? "btn btn-outline btn-block" : "btn btn-primary btn-block";
+
+          card.innerHTML = `
+            <div>
+              <span class="mission-tag">${statusBadge}</span>
+              <h3>${mission.title}</h3>
+              <div class="mission-meta" style="margin-bottom: 8px;">Format: ${mission.typeLabel}</div>
+              <p class="text-muted" style="font-size: 0.94rem; margin-bottom: 0;">${mission.description}</p>
+            </div>
+            <button type="button" class="${btnClass}" data-start-mission="${idx}">
+              ${btnText}
+            </button>
+          `;
+          container.appendChild(card);
+        });
+
+        // Pasang event listener tombol mulai misi
+        container.querySelectorAll("[data-start-mission]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            SFX.click();
+            const mId = Number(btn.getAttribute("data-start-mission"));
+            startMission(mId);
+          });
+        });
+
+        // Status tombol Hasil Akhir
+        const btnResult = document.getElementById("btn-to-result");
+        if (allMissionsCompleted()) {
+          btnResult.disabled = false;
+          btnResult.textContent = "🏆 Lihat Hasil Akhir & Piagam →";
+        } else {
+          btnResult.disabled = true;
+          btnResult.textContent = `🔒 Selesaikan ${3 - completedCount} Misi Lagi untuk Hasil Akhir`;
+        }
+      }
+
+      /* ========================================================================
+         7. LOGIKA MENJALANKAN MISI & RENDER 3 JENIS SOAL
+         ======================================================================== */
+      function startMission(missionId) {
+        const alreadyDone = state.missions[missionId].completed;
+        activeSession = {
+          missionId: missionId,
+          questionIndex: 0,
+          isPractice: alreadyDone,
+          tempCorrectCount: 0,
+          answeredCurrent: false,
+          selectedMcq: null,
+          matchSelectedLeft: null,
+          matchPairsMap: {},
+          currentOrderList: []
+        };
+
+        const mission = MISSIONS[missionId];
+        document.getElementById("mission-badge-name").textContent = mission.code;
+        document.getElementById("mission-title-heading").textContent = mission.title;
+        document.getElementById("practice-mode-banner").style.display = alreadyDone ? "flex" : "none";
+
+        renderQuestion();
+        showScreen("mission");
+      }
+
+      function renderQuestion() {
+        const mission = MISSIONS[activeSession.missionId];
+        const q = mission.questions[activeSession.questionIndex];
+
+        activeSession.answeredCurrent = false;
+        activeSession.selectedMcq = null;
+        activeSession.matchSelectedLeft = null;
+        activeSession.matchPairsMap = {};
+
+        document.getElementById("question-progress-label").textContent =
+          `Soal ${activeSession.questionIndex + 1} dari ${mission.questions.length}`;
+
+        const feedbackBox = document.getElementById("feedback-box");
+        feedbackBox.className = "feedback-panel";
+        feedbackBox.style.display = "none";
+
+        const btnSubmit = document.getElementById("btn-submit-answer");
+        const btnNext = document.getElementById("btn-next-question");
+        btnSubmit.style.display = "inline-flex";
+        btnSubmit.disabled = false;
+        btnNext.style.display = "none";
+
+        const renderArea = document.getElementById("question-render-area");
+        let html = `
+          <div class="q-visual-box">
+            ${q.icon}
+            <div>
+              <div style="font-size: 0.85rem; font-weight: 800; color: var(--primary); text-transform: uppercase;">${q.context}</div>
+              <div style="font-weight: 600; color: var(--text-muted); font-size: 0.92rem;">Perhatikan hubungan antara bentuk anatomi dan cara kerjanya.</div>
+            </div>
+          </div>
+          <div class="q-prompt">${q.prompt}</div>
+        `;
+
+        if (q.type === "mcq") {
+          const letters = ["A", "B", "C", "D"];
+          html += `<div class="options-list" id="mcq-container">`;
+          q.options.forEach((opt, i) => {
+            html += `
+              <button type="button" class="option-btn" data-mcq-idx="${i}">
+                <span class="option-letter">${letters[i]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          });
+          html += `</div>`;
+          renderArea.innerHTML = html;
+
+          renderArea.querySelectorAll("[data-mcq-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              if (activeSession.answeredCurrent) return;
+              SFX.click();
+              activeSession.selectedMcq = Number(btn.getAttribute("data-mcq-idx"));
+              renderArea.querySelectorAll("[data-mcq-idx]").forEach((b) => b.classList.remove("selected"));
+              btn.classList.add("selected");
+            });
+          });
+        } else if (q.type === "match") {
+          // Acak urutan tampilan kolom kanan secara deterministik
+          const rightIndices = [1, 2, 0];
+          activeSession.matchRightOrder = rightIndices;
+
+          html += `
+            <p class="text-muted" style="font-size: 0.92rem; margin-bottom: 12px;">
+              <strong>Cara menjawab:</strong> Ketuk satu bagian di kolom kiri, lalu ketuk pasangan fungsinya di kolom kanan.
+            </p>
+            <div class="matching-grid">
+              <div class="match-col" id="match-left-col">
+                <div class="match-col-title">1. Bagian / Struktur Indera</div>
+                ${q.pairs.map((p, idx) => `
+                  <button type="button" class="match-item" data-left-idx="${idx}">
+                    <span>${idx + 1}. ${p.left}</span>
+                    <span class="pair-badge" id="left-badge-${idx}" style="display:none;"></span>
+                  </button>
+                `).join("")}
+              </div>
+              <div class="match-col" id="match-right-col">
+                <div class="match-col-title">2. Fungsi / Cara Kerja</div>
+                ${rightIndices.map((origIdx) => `
+                  <button type="button" class="match-item" data-right-orig="${origIdx}">
+                    <span>${q.pairs[origIdx].right}</span>
+                    <span class="pair-badge" id="right-badge-${origIdx}" style="display:none;"></span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+          renderArea.innerHTML = html;
+          bindMatchingEvents();
+        } else if (q.type === "order") {
+          activeSession.currentOrderList = [...q.initialOrder];
+          html += `
+            <p class="text-muted" style="font-size: 0.92rem; margin-bottom: 12px;">
+              <strong>Cara menjawab:</strong> Gunakan tombol panah <strong>▲ Naik</strong> atau <strong>▼ Turun</strong> untuk menyusun urutan yang benar dari nomor 1 sampai 5.
+            </p>
+            <div class="order-list" id="order-list-container"></div>
+          `;
+          renderArea.innerHTML = html;
+          renderOrderRows();
+        }
+      }
+
+      /* Helper Misi 2: Menjodohkan */
+      function bindMatchingEvents() {
+        const leftBtns = document.querySelectorAll("[data-left-idx]");
+        const rightBtns = document.querySelectorAll("[data-right-orig]");
+
+        leftBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (activeSession.answeredCurrent) return;
+            SFX.click();
+            const lIdx = Number(btn.getAttribute("data-left-idx"));
+            activeSession.matchSelectedLeft = lIdx;
+            updateMatchingVisuals();
+          });
+        });
+
+        rightBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (activeSession.answeredCurrent) return;
+            const rOrig = Number(btn.getAttribute("data-right-orig"));
+            if (activeSession.matchSelectedLeft === null) {
+              showToast("Pilih dulu salah satu item di kolom kiri.");
+              return;
+            }
+            SFX.click();
+            const lIdx = activeSession.matchSelectedLeft;
+
+            // Hapus jika kanan ini sudah dipakai kiri lain
+            Object.keys(activeSession.matchPairsMap).forEach((k) => {
+              if (activeSession.matchPairsMap[k] === rOrig) {
+                delete activeSession.matchPairsMap[k];
+              }
+            });
+
+            activeSession.matchPairsMap[lIdx] = rOrig;
+            activeSession.matchSelectedLeft = null;
+            updateMatchingVisuals();
+          });
+        });
+      }
+
+      function updateMatchingVisuals() {
+        const leftBtns = document.querySelectorAll("[data-left-idx]");
+        const rightBtns = document.querySelectorAll("[data-right-orig]");
+
+        leftBtns.forEach((btn) => {
+          const lIdx = Number(btn.getAttribute("data-left-idx"));
+          const badge = document.getElementById(`left-badge-${lIdx}`);
+          btn.classList.remove("active-select", "paired");
+          if (activeSession.matchSelectedLeft === lIdx) {
+            btn.classList.add("active-select");
+          }
+          if (activeSession.matchPairsMap[lIdx] !== undefined) {
+            btn.classList.add("paired");
+            badge.style.display = "inline-block";
+            badge.textContent = `Pasangan #${lIdx + 1}`;
+          } else {
+            badge.style.display = "none";
+          }
+        });
+
+        rightBtns.forEach((btn) => {
+          const rOrig = Number(btn.getAttribute("data-right-orig"));
+          const badge = document.getElementById(`right-badge-${rOrig}`);
+          btn.classList.remove("paired");
+          let matchedLeft = null;
+          Object.keys(activeSession.matchPairsMap).forEach((k) => {
+            if (activeSession.matchPairsMap[k] === rOrig) {
+              matchedLeft = Number(k);
+            }
+          });
+          if (matchedLeft !== null) {
+            btn.classList.add("paired");
+            badge.style.display = "inline-block";
+            badge.textContent = `Pasangan #${matchedLeft + 1}`;
+          } else {
+            badge.style.display = "none";
+          }
+        });
+      }
+
+      /* Helper Misi 3: Mengurutkan */
+      function renderOrderRows(evaluateMode = false, correctOrder = []) {
+        const container = document.getElementById("order-list-container");
+        if (!container) return;
+        const list = activeSession.currentOrderList;
+
+        container.innerHTML = list.map((text, idx) => {
+          let rowClass = "order-row";
+          if (evaluateMode) {
+            rowClass += (text === correctOrder[idx]) ? " order-correct" : " order-wrong";
+          }
+          return `
+            <div class="${rowClass}">
+              <div class="order-num">${idx + 1}</div>
+              <div class="order-text">${text}</div>
+              ${!evaluateMode ? `
+                <div class="order-controls">
+                  <button type="button" class="move-btn" data-move-up="${idx}" aria-label="Geser ke atas" ${idx === 0 ? "disabled" : ""}>▲</button>
+                  <button type="button" class="move-btn" data-move-down="${idx}" aria-label="Geser ke bawah" ${idx === list.length - 1 ? "disabled" : ""}>▼</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+
+        if (!evaluateMode) {
+          container.querySelectorAll("[data-move-up]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.getAttribute("data-move-up"));
+              if (i > 0) {
+                SFX.click();
+                const temp = list[i - 1];
+                list[i - 1] = list[i];
+                list[i] = temp;
+                renderOrderRows();
+              }
+            });
+          });
+          container.querySelectorAll("[data-move-down]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.getAttribute("data-move-down"));
+              if (i < list.length - 1) {
+                SFX.click();
+                const temp = list[i + 1];
+                list[i + 1] = list[i];
+                list[i] = temp;
+                renderOrderRows();
+              }
+            });
+          });
+        }
+      }
+
+      /* ========================================================================
+         8. EVALUASI JAWABAN & UMPAN BALIK
+         ======================================================================== */
+      document.getElementById("btn-submit-answer").addEventListener("click", () => {
+        if (activeSession.answeredCurrent) return;
+
+        const mission = MISSIONS[activeSession.missionId];
+        const q = mission.questions[activeSession.questionIndex];
+        let isCorrect = false;
+
+        if (q.type === "mcq") {
+          if (activeSession.selectedMcq === null) {
+            showToast("Silakan pilih salah satu jawaban terlebih dahulu.");
+            return;
+          }
+          isCorrect = (activeSession.selectedMcq === q.correctIndex);
+
+          document.querySelectorAll("[data-mcq-idx]").forEach((btn) => {
+            const idx = Number(btn.getAttribute("data-mcq-idx"));
+            btn.disabled = true;
+            if (idx === q.correctIndex) {
+              btn.classList.add("correct");
+            } else if (idx === activeSession.selectedMcq && !isCorrect) {
+              btn.classList.add("wrong");
+            }
+          });
+        } else if (q.type === "match") {
+          if (Object.keys(activeSession.matchPairsMap).length < q.pairs.length) {
+            showToast("Pasangkan semua 3 bagian di kolom kiri dan kanan terlebih dahulu.");
+            return;
+          }
+          let allMatch = true;
+          for (let i = 0; i < q.pairs.length; i++) {
+            const chosenRight = activeSession.matchPairsMap[i];
+            const leftBtn = document.querySelector(`[data-left-idx="${i}"]`);
+            const rightBtn = document.querySelector(`[data-right-orig="${chosenRight}"]`);
+            leftBtn.disabled = true;
+            if (chosenRight === i) {
+              leftBtn.classList.add("pair-correct");
+              if (rightBtn) rightBtn.classList.add("pair-correct");
+            } else {
+              allMatch = false;
+              leftBtn.classList.add("pair-wrong");
+              if (rightBtn) rightBtn.classList.add("pair-wrong");
+            }
+          }
+          document.querySelectorAll("[data-right-orig]").forEach((b) => (b.disabled = true));
+          isCorrect = allMatch;
+        } else if (q.type === "order") {
+          const list = activeSession.currentOrderList;
+          isCorrect = list.every((item, idx) => item === q.correctOrder[idx]);
+          renderOrderRows(true, q.correctOrder);
+        }
+
+        activeSession.answeredCurrent = true;
+        if (isCorrect) {
+          activeSession.tempCorrectCount += 1;
+          SFX.correct();
+        } else {
+          SFX.wrong();
+        }
+
+        // Tampilkan umpan balik
+        const feedbackBox = document.getElementById("feedback-box");
+        const feedbackTitle = document.getElementById("feedback-title");
+        const feedbackExp = document.getElementById("feedback-explanation");
+
+        feedbackBox.className = `feedback-panel show ${isCorrect ? "is-correct" : "is-wrong"}`;
+        feedbackBox.style.display = "block";
+        feedbackTitle.textContent = isCorrect
+          ? "✅ Analisis Tepat!"
+          : "❌ Kurang Tepat — Mari Pelajari Penjelasannya:";
+        feedbackExp.textContent = q.explanation;
+
+        document.getElementById("btn-submit-answer").style.display = "none";
+        const btnNext = document.getElementById("btn-next-question");
+        btnNext.style.display = "inline-flex";
+        btnNext.textContent = (activeSession.questionIndex < mission.questions.length - 1)
+          ? "Soal Berikutnya →"
+          : "Selesaikan Misi ✓";
+      });
+
+      document.getElementById("btn-next-question").addEventListener("click", () => {
+        SFX.click();
+        const mission = MISSIONS[activeSession.missionId];
+        if (activeSession.questionIndex < mission.questions.length - 1) {
+          activeSession.questionIndex += 1;
+          renderQuestion();
+        } else {
+          finishMission();
+        }
+      });
+
+      function finishMission() {
+        const mId = activeSession.missionId;
+        // Simpan skor hanya jika BUKAN mode latihan ulang
+        if (!activeSession.isPractice) {
+          state.missions[mId] = {
+            completed: true,
+            correctCount: activeSession.tempCorrectCount
+          };
+          saveState();
+          showToast(`Misi selesai! Skor resmi diperbarui.`);
+        } else {
+          showToast(`Latihan ulang selesai! Skor resmi tetap terjaga.`);
+        }
+
+        renderHub();
+        showScreen("hub");
+      }
+
+      /* ========================================================================
+         9. HALAMAN HASIL AKHIR, KONFETI, PIAGAM & SALIN LAPORAN
+         ======================================================================== */
+      function renderResultScreen() {
+        const score = calculateTotalScore();
+        const predicate = getPredicate(score);
+        const studentName = state.studentName.trim() || "Warga Belajar Paket A";
+        const pkbmName = state.pkbmName.trim() || "Program Pendidikan Kesetaraan Paket A";
+
+        document.getElementById("final-score-val").textContent = score;
+        document.getElementById("final-predicate").textContent = predicate;
+
+        const tbody = document.getElementById("result-breakdown-body");
+        tbody.innerHTML = MISSIONS.map((m, idx) => {
+          const correct = state.missions[idx].correctCount;
+          const total = m.questions.length;
+          const pts = Math.round((correct / 8) * 100);
+          return `
+            <tr>
+              <td><strong>${m.code}:</strong> ${m.title}</td>
+              <td>${correct} dari ${total} soal</td>
+              <td><strong>${pts} poin</strong></td>
+            </tr>
+          `;
+        }).join("");
+
+        // Isi Piagam
+        document.getElementById("cert-student-name").textContent = studentName;
+        document.getElementById("cert-student-pkbm").textContent = pkbmName;
+        document.getElementById("cert-predicate-inline").textContent = predicate;
+        document.getElementById("cert-score-inline").textContent = `${score}/100`;
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+        document.getElementById("cert-date").textContent = dateStr;
+
+        SFX.fanfare();
+        if (score >= 60) {
+          launchConfetti();
+        }
+      }
+
+      /* Konfeti Singkat Berbasis Kanvas */
+      function launchConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = ["#0f52ba", "#0d9488", "#d97706", "#15803d", "#ef4444", "#eab308"];
+        const pieces = Array.from({ length: 85 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          w: 8 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2.5 + Math.random() * 3.5,
+          vx: -1.5 + Math.random() * 3,
+          rot: Math.random() * 360,
+          vRot: -4 + Math.random() * 8
+        }));
+
+        let frames = 0;
+        function animate() {
+          frames++;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+
+          if (frames < 150) {
+            requestAnimationFrame(animate);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      /* Salin Laporan ke Clipboard */
+      function copyReportToClipboard() {
+        const score = calculateTotalScore();
+        const predicate = getPredicate(score);
+        const studentName = state.studentName.trim() || "Warga Belajar Paket A";
+        const pkbmName = state.pkbmName.trim() || "-";
+
+        const lines = [
+          "=== LAPORAN BELAJAR AKADEMI PENJAGA INDERA ===",
+          "Program: Paket A | Mapel: IPA",
+          "Materi: Bentuk dan Fungsi Pancaindra",
+          `Nama Peserta: ${studentName}`,
+          `Asal PKBM: ${pkbmName}`,
+          `Skor Akhir: ${score}/100`,
+          `Predikat: ${predicate}`,
+          "----------------------------------------------",
+          `Misi 1 (Bentuk & Fungsi): ${state.missions[0].correctCount}/3 benar`,
+          `Misi 2 (Cocokkan Cara Kerja): ${state.missions[1].correctCount}/3 benar`,
+          `Misi 3 (Urutkan Alur Indera): ${state.missions[2].correctCount}/2 benar`,
+          "=============================================="
+        ];
+        const reportText = lines.join("\n");
+
+        const tempArea = document.createElement("textarea");
+        tempArea.value = reportText;
+        tempArea.style.position = "fixed";
+        tempArea.style.left = "-9999px";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+          showToast("Laporan belajar berhasil disalin ke papan klip!");
+        } catch (e) {
+          showToast("Gagal menyalin otomatis. Silakan cetak piagam.");
+        }
+        document.body.removeChild(tempArea);
+      }
+
+      /* ========================================================================
+         10. EVENT LISTENER TOMBOL NAVIGASI, MUTE & RESET SESI
+         ======================================================================== */
+      document.getElementById("btn-mute").addEventListener("click", () => {
+        state.muted = !state.muted;
+        saveState();
+        updateGlobalHeader();
+        if (!state.muted) SFX.click();
+      });
+
+      document.getElementById("btn-to-guide").addEventListener("click", () => {
+        SFX.click();
+        state.studentName = document.getElementById("input-name").value.trim();
+        state.pkbmName = document.getElementById("input-pkbm").value.trim();
+        saveState();
+        showScreen("guide");
+      });
+
+      document.getElementById("btn-back-welcome").addEventListener("click", () => {
+        SFX.click();
+        showScreen("welcome");
+      });
+
+      document.getElementById("btn-to-hub").addEventListener("click", () => {
+        SFX.click();
+        renderHub();
+        showScreen("hub");
+      });
+
+      document.getElementById("btn-hub-guide").addEventListener("click", () => {
+        SFX.click();
+        showScreen("guide");
+      });
+
+      document.getElementById("btn-quit-mission").addEventListener("click", () => {
+        SFX.click();
+        renderHub();
+        showScreen("hub");
+      });
+
+      document.getElementById("btn-to-result").addEventListener("click", () => {
+        if (!allMissionsCompleted()) return;
+        SFX.click();
+        renderResultScreen();
+        showScreen("result");
+      });
+
+      document.getElementById("btn-result-to-hub").addEventListener("click", () => {
+        SFX.click();
+        renderHub();
+        showScreen("hub");
+      });
+
+      document.getElementById("btn-print-cert").addEventListener("click", () => {
+        SFX.click();
+        window.print();
+      });
+
+      document.getElementById("btn-copy-report").addEventListener("click", () => {
+        SFX.click();
+        copyReportToClipboard();
+      });
+
+      // Modal Reset Sesi
+      const resetModal = document.getElementById("reset-modal");
+      function openResetModal() {
+        SFX.click();
+        resetModal.classList.add("show");
+      }
+      function closeResetModal() {
+        SFX.click();
+        resetModal.classList.remove("show");
+      }
+
+      document.getElementById("btn-reset-from-hub").addEventListener("click", openResetModal);
+      document.getElementById("btn-reset-from-result").addEventListener("click", openResetModal);
+      document.getElementById("btn-cancel-reset").addEventListener("click", closeResetModal);
+
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        const keepMute = state.muted;
+        state = defaultState();
+        state.muted = keepMute;
+        saveState();
+
+        document.getElementById("input-name").value = "";
+        document.getElementById("input-pkbm").value = "";
+        closeResetModal();
+        showToast("Sesi belajar berhasil direset ke awal.");
+        showScreen("welcome");
+      });
+
+      /* ========================================================================
+         11. INISIALISASI AWAL SAAT HALAMAN DIMUAT
+         ======================================================================== */
+      function initApp() {
+        document.getElementById("input-name").value = state.studentName || "";
+        document.getElementById("input-pkbm").value = state.pkbmName || "";
+        updateGlobalHeader();
+      }
+
+      initApp();
+    })();
+  </script>
+</body>
+</html>
